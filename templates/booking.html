@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2 style="color: #2F80ED; text-align: center; margin-bottom: 20px;">Book Your Space</h2>
+        <p style="text-align: center; margin-bottom: 20px;">{{ parking.name }}</p>
+        
+        {% if error %}
+        <div style="background: #EB5757; color: white; padding: 12px; border-radius: 8px; margin-bottom: 15px; text-align: center;">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <form method="POST" id="bookingForm">
+            <div class="form-group">
+                <label>License Plate Number</label>
+                <input type="text" name="plate" required placeholder="e.g., ABC-1234">
+            </div>
+            
+            <div class="form-group">
+                <label>Arrival Time</label>
+                <input type="datetime-local" name="arrival" id="arrivalTime" required>
+                <div class="warning">
+                    ⚠️ If you do not arrive on time, the receipt will no longer be active.
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Departure Time</label>
+                <input type="datetime-local" name="departure" id="departureTime" required>
+            </div>
+            
+            <button type="submit" class="btn">Calculate Cost & Continue</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        const arrival = document.getElementById('arrivalTime').value;
+        const departure = document.getElementById('departureTime').value;
+        
+        if (!arrival || !departure) {
+            e.preventDefault();
+            alert('Please fill in both arrival and departure times.');
+            return;
+        }
+        
+        const arrivalDate = new Date(arrival);
+        const departureDate = new Date(departure);
+        
+        if (departureDate <= arrivalDate) {
+            e.preventDefault();
+            alert('⚠️ Departure time must be after arrival time!');
+            return;
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="parking-header">
+            <h2>{{ parking.name }}</h2>
+            <p>{{ parking.address }}</p>
+        </div>
+        
+        <div class="free-spaces {{ 'no-space' if parking.free_spaces == 0 else '' }}">
+            {% if parking.free_spaces > 0 %}
+                {{ parking.free_spaces }} Free Spaces Left
+            {% else %}
+                No Spaces Available
+            {% endif %}
+        </div>
+        
+        <h3 style="color: #2F80ED; margin-bottom: 15px;">Pricing</h3>
+        <div class="price-grid">
+            <div class="price-item">
+                <div class="label">30 Minutes</div>
+                <div class="price">€{{ "%.2f"|format(parking.price_30min) }}</div>
+            </div>
+            <div class="price-item">
+                <div class="label">1 Hour</div>
+                <div class="price">€{{ "%.2f"|format(parking.price_hour) }}</div>
+            </div>
+            <div class="price-item">
+                <div class="label">24 Hours</div>
+                <div class="price">€{{ "%.2f"|format(parking.price_24h) }}</div>
+            </div>
+        </div>
+        
+        {% if parking.free_spaces > 0 %}
+            <button class="btn" onclick="window.location.href='/booking/{{ parking.id }}'">
+                📍 Book Your Space
+            </button>
+        {% else %}
+            <button class="btn" style="background: #ccc; cursor: not-allowed;" disabled>
+                No Spaces Available
+            </button>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
